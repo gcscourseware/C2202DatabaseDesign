@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<title>LU11:Database Connectivity & Web Technologies</title>
+
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/dracula.min.css">
+        <style>
+            .container { display: flex; align-items: stretch; justify-content: space-between; gap: 20px; }
+            .col { flex: 1; padding: 20px; border-radius: 12px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); }
+            .highlight { color: #bd93f9; font-weight: bold; }
+            .warning { color: #ff5555; }
+            .success { color: #50fa7b; }
+            .info { color: #8be9fd; }
+            .label { font-size: 0.5em; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; display: block; opacity: 0.8; }
+            .model-box { border-left: 4px solid #bd93f9; padding-left: 15px; margin: 15px 0; text-align: left; }
+            pre { background: #282a36 !important; padding: 15px !important; border-radius: 8px; border: 1px solid #44475a; }
+            code { color: #f8f8f2 !important; font-size: 0.75em !important; }
+            .xml-tag { color: #ff79c6; }
+            .xml-attr { color: #50fa7b; }
+            ul { font-size: 0.7em; }
+            li { margin-bottom: 10px; }
+        </style>
+	</head>
+	<body>
+		<div class="reveal">
+			<div class="slides">
+
+				<!-- Slide 1: Title -->
+				<section>
+					<h1 style="font-size: 1.5em;">LU11:Database Connectivity & Web Technologies</h1>
+					<p class="highlight">The Bridge to the Modern Web</p>
+					<div style="margin-top: 50px; font-size: 0.8em; opacity: 0.7;">
+						<p>Connectivity, XML, and SQL Data Services</p>
+						<p><small>Use arrow keys to navigate</small></p>
+					</div>
+				</section>
+
+				<!-- Slide 2: Database Connectivity -->
+				<section>
+					<section>
+						<!-- <span class="label">Connectivity 01</span> -->
+						<h2>Database Connectivity</h2>
+						<p>How do applications talk to databases?</p>
+					</section>
+					<section>
+						<h3>Middleware & APIs</h3>
+						<p style="font-size: 0.75em;">Software that acts as a bridge between the application and the DBMS.</p>
+						<div class="container" style="font-size: 0.6em;">
+							<div class="col fragment">
+								<h4 class="info">ODBC</h4>
+								<p>Open Database Connectivity: A standard C-based interface for accessing different DBMS.</p>
+							</div>
+							<div class="col fragment">
+								<h4 class="info">JDBC</h4>
+								<p>Java Database Connectivity: The Java standard for cross-platform DB access.</p>
+							</div>
+							<div class="col fragment">
+								<h4 class="info">ADO.NET</h4>
+								<p>The Microsoft standard for connecting .NET apps to data sources.</p>
+							</div>
+						</div>
+					</section>
+				</section>
+
+				<!-- Slide 3: Internet Databases -->
+				<section>
+					<section>
+						<!-- <span class="label">Connectivity 02</span> -->
+						<h2>Internet Databases</h2>
+						<p>Databases optimized for web scale and access.</p>
+					</section>
+					<section>
+						<h3>The Web-to-Database Architecture</h3>
+						<div class="model-box fragment" style="font-size: 0.7em;">
+							<p>1. <strong>Client:</strong> Web Browser (HTML/JS)</p>
+							<p>2. <strong>Server:</strong> Web/App Server (Node, Python, PHP)</p>
+							<p>3. <strong>Database:</strong> The backend storage (SQL or NoSQL)</p>
+						</div>
+						<p class="success fragment" style="font-size: 0.65em;">Stateless connections and Connection Pooling are critical for handling thousands of concurrent web users.</p>
+					</section>
+				</section>
+
+				<!-- Slide 4: XML (Extensible Markup Language) -->
+				<section>
+					<section>
+						<!-- <span class="label">Connectivity 03</span> -->
+						<h2>XML in Databases</h2>
+						<p>The universal language for data exchange.</p>
+					</section>
+					<section>
+						<h3>Why XML?</h3>
+						<p style="font-size: 0.75em;">It allows data to be "self-describing" and portable between different systems.</p>
+						<pre><code><span class="xml-tag">&lt;Employee&gt;</span>
+  <span class="xml-tag">&lt;ID&gt;</span>101<span class="xml-tag">&lt;/ID&gt;</span>
+  <span class="xml-tag">&lt;Name&gt;</span>Jane Doe<span class="xml-tag">&lt;/Name&gt;</span>
+  <span class="xml-tag">&lt;Salary</span> <span class="xml-attr">currency=</span>"USD"<span class="xml-tag">&gt;</span>75000<span class="xml-tag">&lt;/Salary&gt;</span>
+<span class="xml-tag">&lt;/Employee&gt;</span></code></pre>
+						<p class="info" style="font-size: 0.6em;">Many modern databases support "Native XML" storage and querying via XQuery.</p>
+					</section>
+				</section>
+
+				<!-- Slide 5: SQL Data Services -->
+				<section>
+					<section>
+						<!-- <span class="label">Connectivity 04</span> -->
+						<h2>SQL Data Services (Cloud)</h2>
+						<p>Database-as-a-Service (DBaaS).</p>
+					</section>
+					<section>
+						<h3>Moving to the Cloud</h3>
+						<p style="font-size: 0.75em;">Instead of managing hardware, you rent SQL power over the internet.</p>
+						<ul style="font-size: 0.65em;">
+							<li class="fragment"><strong>Azure SQL / Amazon RDS:</strong> Managed relational databases.</li>
+							<li class="fragment"><strong>RESTful APIs:</strong> Accessing data via HTTP (GET, POST, DELETE).</li>
+							<li class="fragment"><strong>Scalability:</strong> Automatically add "CPU" or "Storage" during peak traffic.</li>
+						</ul>
+					</section>
+				</section>
+
+				<!-- Slide 6: Summary -->
+				<section>
+					<h2>Lesson Summary</h2>
+					<div style="font-size: 0.7em; text-align: left; background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px;">
+						<p>&bull; <strong>Connectivity:</strong> ODBC/JDBC drivers allow apps to communicate with DBs.</p>
+						<p>&bull; <strong>Internet DBs:</strong> Architectures must handle massive, stateless concurrency.</p>
+						<p>&bull; <strong>XML:</strong> Essential for transferring structured data between disparate systems.</p>
+						<p>&bull; <strong>Data Services:</strong> The cloud offers managed, scalable SQL environments accessible via web APIs.</p>
+					</div>
+				</section>
+
+			</div>
+		</div>
+
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.js"></script>
+		<script>
+			Reveal.initialize({
+				hash: true,
+				controls: true,
+				progress: true,
+				center: true,
+				transition: 'slide'
+			});
+		</script>
+	</body>
+</html>
