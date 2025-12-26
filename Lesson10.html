@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<title>LU10:Database Performance & Optimization</title>
+
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/dracula.min.css">
+        <style>
+            .container { display: flex; align-items: stretch; justify-content: space-between; gap: 20px; }
+            .col { flex: 1; padding: 20px; border-radius: 12px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); }
+            .highlight { color: #bd93f9; font-weight: bold; }
+            .warning { color: #ff5555; }
+            .success { color: #50fa7b; }
+            .info { color: #8be9fd; }
+            .label { font-size: 0.5em; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; display: block; opacity: 0.8; }
+            .model-box { border-left: 4px solid #bd93f9; padding-left: 15px; margin: 15px 0; text-align: left; }
+            pre { background: #282a36 !important; padding: 15px !important; border-radius: 8px; border: 1px solid #44475a; }
+            code { color: #f8f8f2 !important; font-size: 0.8em !important; }
+            .sql-keyword { color: #ff79c6; font-weight: bold; }
+            ul { font-size: 0.7em; }
+            li { margin-bottom: 10px; }
+        </style>
+	</head>
+	<body>
+		<div class="reveal">
+			<div class="slides">
+
+				<!-- Slide 1: Title -->
+				<section>
+					<h1 style="font-size: 1.6em;">LU10:Database Performance Tuning and Query Optimization</h1>
+					<p class="highlight">Making Data Move Faster</p>
+					<div style="margin-top: 50px; font-size: 0.8em; opacity: 0.7;">
+						<p>Concepts, Processing, and SQL Best Practices</p>
+						<p><small>Use arrow keys to navigate</small></p>
+					</div>
+				</section>
+
+				<!-- Slide 2: Tuning Concepts -->
+				<section>
+					<section>
+						<span class="label">Optimization 01</span>
+						<h2>Tuning Concepts</h2>
+						<p>Performance tuning is the art of <span class="highlight">reducing resource consumption</span> while maintaining speed.</p>
+					</section>
+					<section>
+						<h3>The Tuning Goals</h3>
+						<div class="container" style="font-size: 0.6em;">
+							<div class="col fragment">
+								<h4 class="info">Response Time</h4>
+								<p>Minimize the time taken for a single transaction to complete.</p>
+							</div>
+							<div class="col fragment">
+								<h4 class="info">Throughput</h4>
+								<p>Maximize the number of transactions per second.</p>
+							</div>
+							<div class="col fragment">
+								<h4 class="info">Resource Usage</h4>
+								<p>Efficiently use CPU, Memory, and I/O bandwidth.</p>
+							</div>
+						</div>
+					</section>
+				</section>
+
+				<!-- Slide 3: Query Processing -->
+				<section>
+					<section>
+						<span class="label">Optimization 02</span>
+						<h2>Query Processing</h2>
+						<p>What happens after you hit "Execute"?</p>
+					</section>
+					<section>
+						<h3>The 3 Main Phases</h3>
+						<div style="text-align: left; font-size: 0.7em; margin-left: 10%;">
+							<p class="fragment"><span class="highlight">1. Parsing:</span> Checking syntax and permissions.</p>
+							<p class="fragment"><span class="highlight">2. Execution:</span> The engine retrieves data from tables and indexes.</p>
+							<p class="fragment"><span class="highlight">3. Fetching:</span> The result set is sent back to the client.</p>
+						</div>
+						<div class="model-box fragment" style="font-size: 0.6em; border-color: #50fa7b;">
+							<p>The <span class="success">Query Optimizer</span> is the "brain" that chooses the most efficient path (Execution Plan) among millions of possibilities.</p>
+						</div>
+					</section>
+				</section>
+
+				<!-- Slide 4: Indexes & Optimization -->
+				<section>
+					<section>
+						<span class="label">Optimization 03</span>
+						<h2>Indexes & Optimization</h2>
+						<p>The shortcut to your data.</p>
+					</section>
+					<section>
+						<h3>How Indexes Work</h3>
+						<p style="font-size: 0.75em;">Think of an index like a <span class="info">Book Index</span>. Instead of reading every page (Full Table Scan), you jump straight to the page you need.</p>
+						<div class="container" style="font-size: 0.6em; margin-top: 20px;">
+							<div class="col fragment">
+								<h4 class="highlight">Clustered Index</h4>
+								<p>Physically sorts the data in the table (usually the Primary Key).</p>
+							</div>
+							<div class="col fragment">
+								<h4 class="highlight">Non-Clustered Index</h4>
+								<p>A separate structure that points to the physical data.</p>
+							</div>
+						</div>
+					</section>
+					<section>
+						<h3>The Cost of Indexes</h3>
+						<p class="warning" style="font-size: 0.7em;">Beware: While indexes speed up READS (SELECT), they slow down WRITES (INSERT, UPDATE, DELETE) because the index must be updated too!</p>
+					</section>
+				</section>
+
+				<!-- Slide 5: SQL Performance Tuning -->
+				<section>
+					<section>
+						<span class="label">Optimization 04</span>
+						<h2>SQL Performance Tuning</h2>
+						<p>Writing smarter queries.</p>
+					</section>
+					<section>
+						<h3>Best Practices</h3>
+						<ul style="font-size: 0.65em;">
+							<li class="fragment"><strong>Avoid SELECT *:</strong> Only request the columns you actually need.</li>
+							<li class="fragment"><strong>Use JOINs correctly:</strong> Prefer INNER JOINs over OUTER JOINs if you don't need null rows.</li>
+							<li class="fragment"><strong>Be careful with wildcards:</strong> <code>LIKE '%abc'</code> prevents the use of indexes; <code>LIKE 'abc%'</code> is much faster.</li>
+							<li class="fragment"><strong>Use WHERE instead of HAVING:</strong> Filter data as early as possible in the processing pipeline.</li>
+						</ul>
+					</section>
+					<section>
+						<h3>Example: Before & After</h3>
+						<pre><code><span class="sql-comment">-- SLOW (Full Scan)</span>
+<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> Sales <span class="sql-keyword">WHERE</span> <span class="sql-keyword">YEAR</span>(Date) = 2023;
+
+<span class="sql-comment">-- FAST (Index SARGable)</span>
+<span class="sql-keyword">SELECT</span> Total <span class="sql-keyword">FROM</span> Sales 
+<span class="sql-keyword">WHERE</span> Date >= '2023-01-01' <span class="sql-keyword">AND</span> Date < '2024-01-01';</code></pre>
+					</section>
+				</section>
+
+				<!-- Slide 6: Summary -->
+				<section>
+					<h2>Lesson Summary</h2>
+					<div style="font-size: 0.7em; text-align: left; background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px;">
+						<p>&bull; <strong>Tuning:</strong> Balancing CPU, I/O, and Memory for speed and throughput.</p>
+						<p>&bull; <strong>Processing:</strong> Parsing, Execution, and Fetching phases determine query cost.</p>
+						<p>&bull; <strong>Indexes:</strong> Vital for performance but carry a "write-penalty" overhead.</p>
+						<p>&bull; <strong>SQL Logic:</strong> Write SARGable queries and avoid unnecessary data retrieval (SELECT *).</p>
+					</div>
+				</section>
+
+			</div>
+		</div>
+
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.js"></script>
+		<script>
+			Reveal.initialize({
+				hash: true,
+				controls: true,
+				progress: true,
+				center: true,
+				transition: 'convex'
+			});
+		</script>
+	</body>
+</html>

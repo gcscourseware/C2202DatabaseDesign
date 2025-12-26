@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<title>LU9:Database Design</title>
+
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/dracula.min.css">
+        <style>
+            .container { display: flex; align-items: stretch; justify-content: space-between; gap: 20px; }
+            .col { flex: 1; padding: 20px; border-radius: 12px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); }
+            .highlight { color: #bd93f9; font-weight: bold; }
+            .warning { color: #ff5555; }
+            .success { color: #50fa7b; }
+            .info { color: #8be9fd; }
+            .label { font-size: 0.5em; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; display: block; opacity: 0.8; }
+            .model-box { border-left: 4px solid #bd93f9; padding-left: 15px; margin: 15px 0; text-align: left; }
+            .step-number { background: #bd93f9; color: #282a36; border-radius: 50%; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 10px; font-size: 0.8em; }
+            ul { font-size: 0.8em; }
+            li { margin-bottom: 10px; }
+        </style>
+	</head>
+	<body>
+		<div class="reveal">
+			<div class="slides">
+
+				<!-- Slide 1: Title -->
+				<section>
+					<h1 style="font-size: 1.8em;">LU9: Database Design</h1>
+					<p class="highlight">The Lifecycle of Data Architecture</p>
+					<div style="margin-top: 50px; font-size: 0.8em; opacity: 0.7;">
+						<p>From Conceptual Dreams to Physical Reality</p>
+						<p><small>Use arrow keys to navigate</small></p>
+					</div>
+				</section>
+
+				<!-- Slide 2: The Database Life Cycle (DBLC) -->
+				<section>
+					<section>
+						<!-- <span class="label">Design Phase 01</span> -->
+						<h2>Database Life Cycle (DBLC)</h2>
+						<p>Database design is not a one-time event; it is a <span class="highlight">cycle</span>.</p>
+					</section>
+					<section>
+						<h3>The 6 Stages of DBLC</h3>
+						<div style="text-align: left; font-size: 0.65em; display: inline-block;">
+							<p class="fragment"><span class="step-number">1</span> <strong>Initial Study:</strong> Analyze company situation & define objectives.</p>
+							<p class="fragment"><span class="step-number">2</span> <strong>Database Design:</strong> Conceptual, Logical, and Physical phases.</p>
+							<p class="fragment"><span class="step-number">3</span> <strong>Implementation:</strong> Install DBMS and create the database.</p>
+							<p class="fragment"><span class="step-number">4</span> <strong>Testing:</strong> Check for integrity, security, and performance.</p>
+							<p class="fragment"><span class="step-number">5</span> <strong>Operation:</strong> Database is "live" and being used.</p>
+							<p class="fragment"><span class="step-number">6</span> <strong>Maintenance:</strong> Backups, updates, and fine-tuning.</p>
+						</div>
+					</section>
+				</section>
+
+				<!-- Slide 3: Conceptual Design -->
+				<section>
+					<section>
+						<!-- <span class="label">Design Phase 02</span> -->
+						<h2>Conceptual Design</h2>
+						<p>Abstract modeling, <span class="info">independent</span> of any software or hardware.</p>
+					</section>
+					<section>
+						<h3>The ER Model</h3>
+						<p style="font-size: 0.75em;">The primary tool used here is the <strong>Entity Relationship Diagram (ERD)</strong>.</p>
+						<div class="model-box fragment">
+							<p style="font-size: 0.7em;">Goal: Identify <span class="highlight">Entities</span> (People, Places), <span class="highlight">Attributes</span> (Names, Dates), and <span class="highlight">Relationships</span> (Works-for, Owns).</p>
+						</div>
+						<p class="success fragment" style="font-size: 0.6em;">Benefit: Stakeholders can understand the logic without needing to be "techies".</p>
+					</section>
+				</section>
+
+				<!-- Slide 4: Logical Design -->
+				<section>
+					<section>
+						<!-- <span class="label">Design Phase 03</span> -->
+						<h2>Logical Design</h2>
+						<p>Translating conceptual models into a specific <span class="highlight">Data Model</span>.</p>
+					</section>
+					<section>
+						<h3>Mapping to Tables</h3>
+						<p style="font-size: 0.7em;">This is where we decide on the <strong>Relational Model</strong>. We map entities to tables and attributes to columns.</p>
+						<div class="container" style="font-size: 0.6em; margin-top: 20px;">
+							<div class="col fragment">
+								<h4 class="info">Keys</h4>
+								<p>Defining Primary Keys and Foreign Keys to link tables.</p>
+							</div>
+							<div class="col fragment">
+								<h4 class="info">Normalization</h4>
+								<p>Refining table structures to reduce redundancy (1NF, 2NF, 3NF).</p>
+							</div>
+						</div>
+                        <p class="warning fragment" style="font-size: 0.6em; margin-top: 15px;">Still mostly independent of hardware, but specific to a model (like Relational).</p>
+					</section>
+				</section>
+
+				<!-- Slide 5: Physical Design -->
+				<section>
+					<section>
+						<!-- <span class="label">Design Phase 04</span> -->
+						<h2>Physical Design</h2>
+						<p>Selecting storage structures and access paths.</p>
+					</section>
+					<section>
+						<h3>Getting Technical</h3>
+						<p style="font-size: 0.75em;">Deciding <strong>how</strong> data is stored on disks for maximum efficiency.</p>
+						<ul style="font-size: 0.65em;">
+							<li class="fragment">Defining <strong>Indexes</strong> for faster searching.</li>
+							<li class="fragment">Allocating <strong>Storage Space</strong> and data clusters.</li>
+							<li class="fragment">Implementing <strong>Security</strong> (User roles and encryption).</li>
+						</ul>
+					</section>
+				</section>
+
+				<!-- Slide 6: DBMS Software Selection -->
+				<section>
+					<section>
+						<!-- <span class="label">Design Phase 05</span> -->
+						<h2>DBMS Software Selection</h2>
+						<p>Choosing the right tool for the job.</p>
+					</section>
+					<section>
+						<h3>Selection Factors</h3>
+						<div class="container" style="font-size: 0.55em;">
+							<div class="col fragment">
+								<h4 class="highlight">Cost</h4>
+								<p>License fees, maintenance, and training requirements.</p>
+							</div>
+							<div class="col fragment">
+								<h4 class="highlight">Features</h4>
+								<p>Does it support the required concurrency, security, and scalability?</p>
+							</div>
+							<div class="col fragment">
+								<h4 class="highlight">Company Model</h4>
+								<p>Does it fit the existing IT ecosystem (e.g., Oracle vs SQL Server)?</p>
+							</div>
+						</div>
+					</section>
+				</section>
+
+				<!-- Slide 7: Summary -->
+				<section>
+					<h2>Lesson Summary</h2>
+					<div style="font-size: 0.7em; text-align: left; background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px;">
+						<p>&bull; <strong>DBLC:</strong> A framework ensuring the database evolves with the business.</p>
+						<p>&bull; <strong>Conceptual:</strong> High-level ERDs (The "What").</p>
+						<p>&bull; <strong>Logical:</strong> Relational Tables & Normalization (The "Structure").</p>
+						<p>&bull; <strong>Physical:</strong> Storage, Indexes & Security (The "How").</p>
+						<p>&bull; <strong>Software Selection:</strong> Balancing technical needs with budget and compatibility.</p>
+					</div>
+				</section>
+
+			</div>
+		</div>
+
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.js"></script>
+		<script>
+			Reveal.initialize({
+				hash: true,
+				controls: true,
+				progress: true,
+				center: true,
+				transition: 'zoom'
+			});
+		</script>
+	</body>
+</html>
