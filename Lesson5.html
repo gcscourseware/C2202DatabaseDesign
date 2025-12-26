@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<title>Extended Entity Relationship (EER) Model</title>
+
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/dracula.min.css">
+        <style>
+            .container { display: flex; align-items: stretch; justify-content: space-between; gap: 20px; }
+            .col { flex: 1; padding: 20px; border-radius: 12px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); }
+            .highlight { color: #bd93f9; font-weight: bold; }
+            .warning { color: #ff5555; }
+            .success { color: #50fa7b; }
+            .info { color: #8be9fd; }
+            .label { font-size: 0.5em; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; display: block; opacity: 0.8; }
+            .model-box { border-left: 4px solid #bd93f9; padding-left: 15px; margin: 15px 0; text-align: left; }
+            .inheritance-diagram { border: 2px solid #6272a4; padding: 15px; border-radius: 8px; font-family: monospace; font-size: 0.7em; margin: 10px 0; }
+        </style>
+	</head>
+	<body>
+		<div class="reveal">
+			<div class="slides">
+
+				<!-- Slide 1: Title -->
+				<section>
+					<h1 style="font-size: 1.8em;">Extended ER (EER) Model</h1>
+					<p class="highlight">Advanced Data Modeling Concepts</p>
+					<div style="margin-top: 50px; font-size: 0.8em; opacity: 0.7;">
+						<p>Supertypes, Subtypes, and Inheritance</p>
+						<p><small>Use arrow keys to navigate</small></p>
+					</div>
+				</section>
+
+				<!-- Slide 2: Supertypes and Subtypes -->
+				<section>
+					<section>
+						<!-- <span class="label">Advanced Modeling 01</span> -->
+						<h2>Supertypes & Subtypes</h2>
+						<p>Used when some entities of a type have characteristics not shared by all.</p>
+					</section>
+					<section>
+						<h3>Entity Supertype</h3>
+						<div class="model-box">
+							<p><span class="highlight">Definition:</span> A generic entity type that contains common characteristics of all subtypes.</p>
+							<p style="font-size: 0.8em; opacity: 0.8;">Example: <strong>EMPLOYEE</strong> (has Name, ID, HireDate)</p>
+						</div>
+					</section>
+					<section>
+						<h3>Entity Subtype</h3>
+						<div class="model-box success">
+							<p><span class="highlight">Definition:</span> A grouping of entities that contain unique characteristics not found in the supertype.</p>
+							<p style="font-size: 0.8em; opacity: 0.8;">Example: <strong>PILOT</strong> (has FlightHours), <strong>MECHANIC</strong> (has Specialization)</p>
+						</div>
+					</section>
+				</section>
+
+				<!-- Slide 3: Specialization Hierarchy & Inheritance -->
+				<section>
+					<section>
+						<!-- <span class="label">Advanced Modeling 02</span> -->
+						<h2>Inheritance</h2>
+						<p>Enables a subtype to "inherit" attributes and relationships from its supertype.</p>
+					</section>
+					<section>
+						<h3>Inheritance Mechanism</h3>
+						<div class="inheritance-diagram">
+							[ SUPERTYPE ] <br>
+							&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| (Inherits attributes & PK) <br>
+							&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;V <br>
+							[ SUBTYPE ]
+						</div>
+						<ul style="font-size: 0.7em;">
+							<li class="fragment">The Subtype and Supertype share the <span class="highlight">same Primary Key</span>.</li>
+							<li class="fragment">This creates a 1:1 relationship between them.</li>
+						</ul>
+					</section>
+					<section>
+						<h3>Specialization vs Generalization</h3>
+						<div class="container" style="font-size: 0.65em;">
+							<div class="col fragment">
+								<h4 class="info">Specialization</h4>
+								<p>Top-down. Identifying specific subtypes from a general entity.</p>
+							</div>
+							<div class="col fragment">
+								<h4 class="info">Generalization</h4>
+								<p>Bottom-up. Identifying a common supertype from existing entities.</p>
+							</div>
+						</div>
+					</section>
+				</section>
+
+				<!-- Slide 4: Constraints & Integrity -->
+				<section>
+					<section>
+						<!-- <span class="label">Advanced Modeling 03</span> -->
+						<h2>Integrity & Constraints</h2>
+						<p>Ensuring the hierarchy remains logically sound.</p>
+					</section>
+					<section>
+						<h3>Disjointness Constraint</h3>
+						<div class="container" style="font-size: 0.65em;">
+							<div class="col fragment">
+								<h4 class="highlight">Disjoint (d)</h4>
+								<p>An entity can belong to <span class="warning">only one</span> subtype. (e.g., A part is either 'Internal' or 'Purchased').</p>
+							</div>
+							<div class="col fragment">
+								<h4 class="highlight">Overlapping (o)</h4>
+								<p>An entity can belong to <span class="success">multiple</span> subtypes. (e.g., A person is both 'Student' and 'Employee').</p>
+							</div>
+						</div>
+					</section>
+					<section>
+						<h3>Completeness Constraint</h3>
+						<ul style="font-size: 0.75em;">
+							<li class="fragment"><strong>Total Completeness:</strong> Every supertype instance <span class="warning">must</span> be a member of at least one subtype.</li>
+							<li class="fragment"><strong>Partial Completeness:</strong> Some supertype instances may not belong to any subtype.</li>
+						</ul>
+					</section>
+				</section>
+
+				<!-- Slide 5: Selecting Primary Keys -->
+				<section>
+					<section>
+						<span class="label">Implementation</span>
+						<h2>Selecting Primary Keys</h2>
+						<p>The foundation of table relationships.</p>
+					</section>
+					<section>
+						<h3>Key Selection Rules</h3>
+						<ul style="font-size: 0.75em;">
+							<li class="fragment">Must be <span class="highlight">Unique</span> and <span class="warning">NOT NULL</span>.</li>
+							<li class="fragment">Prefer <span class="info">Natural Keys</span> (attributes like SSN) only if they are truly unique and stable.</li>
+							<li class="fragment">Use <span class="success">Surrogate Keys</span> (system-generated IDs) when no natural key is suitable.</li>
+							<li class="fragment">Avoid using keys that change frequently (e.g., Phone Number).</li>
+						</ul>
+					</section>
+				</section>
+
+				<!-- Slide 6: Design Cases -->
+				<section>
+					<section>
+						<span class="label">Practical Application</span>
+						<h2>Design Cases</h2>
+						<p>Applying EER principles to real-world scenarios.</p>
+					</section>
+					<section>
+						<h3>Case: Aviation System</h3>
+						<p style="font-size: 0.7em; text-align: left;">Requirement: Track all employees, but specifically record flight hours for pilots and certifications for mechanics.</p>
+						<div class="model-box fragment" style="font-size: 0.65em;">
+							<p>1. Supertype: <strong>EMPLOYEE</strong></p>
+							<p>2. Subtypes: <strong>PILOT</strong>, <strong>MECHANIC</strong></p>
+							<p>3. Constraint: Disjoint (One cannot be both).</p>
+						</div>
+					</section>
+					<section>
+						<h3>Case: University Portal</h3>
+						<p style="font-size: 0.7em; text-align: left;">Requirement: Track people who may be students, faculty, or staff. Some people may hold multiple roles.</p>
+						<div class="model-box fragment" style="font-size: 0.65em;">
+							<p>1. Supertype: <strong>PERSON</strong></p>
+							<p>2. Subtypes: <strong>STUDENT</strong>, <strong>FACULTY</strong>, <strong>STAFF</strong></p>
+							<p>3. Constraint: Overlapping (Can be a Student and Staff).</p>
+						</div>
+					</section>
+				</section>
+
+				<!-- Slide 7: Summary -->
+				<section>
+					<h2>Lesson Review</h2>
+					<div style="font-size: 0.7em; text-align: left; background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px;">
+						<p>&bull; <strong>Supertypes/Subtypes:</strong> Organizing entities into a hierarchy based on shared/unique attributes.</p>
+						<p>&bull; <strong>Inheritance:</strong> Subtypes automatically get supertype attributes and keys.</p>
+						<p>&bull; <strong>Constraints:</strong> Disjoint (exclusive) vs. Overlapping (inclusive).</p>
+						<p>&bull; <strong>Primary Keys:</strong> Stability and uniqueness are paramount.</p>
+						<p>&bull; <strong>Design Cases:</strong> Translating business logic into EER hierarchies.</p>
+					</div>
+				</section>
+
+			</div>
+		</div>
+
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.js"></script>
+		<script>
+			Reveal.initialize({
+				hash: true,
+				controls: true,
+				progress: true,
+				center: true,
+				transition: 'zoom'
+			});
+		</script>
+	</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<title>Relational Database Model</title>
+
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/dracula.min.css">
+        <style>
+            .container { display: flex; align-items: stretch; justify-content: space-between; gap: 20px; }
+            .col { flex: 1; padding: 20px; border-radius: 12px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); }
+            .highlight { color: #bd93f9; font-weight: bold; }
+            .warning { color: #ff5555; }
+            .success { color: #50fa7b; }
+            .info { color: #8be9fd; }
+            .label { font-size: 0.5em; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; display: block; opacity: 0.8; }
+            .model-box { border-left: 4px solid #bd93f9; padding-left: 15px; margin: 15px 0; text-align: left; }
+            table { font-size: 0.6em !important; width: 100%; }
+            th { color: #bd93f9; }
+        </style>
+	</head>
+	<body>
+		<div class="reveal">
+			<div class="slides">
+
+				<!-- Slide 1: Title -->
+				<section>
+					<h1 style="font-size: 2em;">Relational Database Model</h1>
+					<p class="highlight">Logical Foundations & Integrity</p>
+					<div style="margin-top: 50px; font-size: 0.8em; opacity: 0.7;">
+						<p>Core Concepts and Design Principles</p>
+						<p><small>Use arrow keys to navigate</small></p>
+					</div>
+				</section>
+
+				<!-- Slide 2: Logical View -->
+				<section>
+					<section>
+						<!-- <span class="label">Concept 01</span> -->
+						<h2>The Logical View</h2>
+						<p>Relational databases represent data as a collection of two-dimensional <span class="highlight">Tables</span> (Relations).</p>
+						<div class="model-box fragment">
+							<p>The "Logical View" allows us to think about data without worrying about how it is physically stored on the hard drive.</p>
+						</div>
+					</section>
+					<section>
+						<h3>Components of the Logical View</h3>
+						<div class="container" style="font-size: 0.65em;">
+							<div class="col fragment">
+								<h4 class="info">Entity Set</h4>
+								<p>The Table. A collection of similar objects (e.g., CUSTOMER).</p>
+							</div>
+							<div class="col fragment">
+								<h4 class="info">Attributes</h4>
+								<p>The Columns. Characteristics of the entity (e.g., Name, Phone).</p>
+							</div>
+							<div class="col fragment">
+								<h4 class="info">Tuples</h4>
+								<p>The Rows. A single instance of data in the table.</p>
+							</div>
+						</div>
+					</section>
+				</section>
+
+				<!-- Slide 3: Integrity Rules -->
+				<section>
+					<section>
+						<!-- <span class="label">Concept 02</span> -->
+						<h2>Integrity Rules</h2>
+						<p>Rules that ensure data remains accurate and consistent.</p>
+					</section>
+					<section>
+						<h3>Entity Integrity</h3>
+						<div class="model-box success">
+							<p>Requirement: Every table must have a <span class="highlight">Primary Key</span>, and it cannot be NULL.</p>
+						</div>
+						<p style="font-size: 0.8em;">Why? Each row must be uniquely identifiable.</p>
+					</section>
+					<section>
+						<h3>Referential Integrity</h3>
+						<div class="model-box warning">
+							<p>Requirement: A <span class="highlight">Foreign Key</span> must either be null or match an existing Primary Key in the related table.</p>
+						</div>
+						<p style="font-size: 0.8em;">Effect: Prevents "orphaned" records (e.g., an order for a customer that doesn't exist).</p>
+					</section>
+				</section>
+
+				<!-- Slide 4: Relationships -->
+				<section>
+					<section>
+						<!-- <span class="label">Concept 03</span> -->
+						<h2>Relationships</h2>
+						<p>How tables "talk" to each other using keys.</p>
+					</section>
+					<section>
+						<h3>Types of Relationships</h3>
+						<div class="container" style="font-size: 0.6em;">
+							<div class="col fragment">
+								<h4 class="highlight">1:M (One-to-Many)</h4>
+								<p>The norm. One painter can paint many paintings.</p>
+							</div>
+							<div class="col fragment">
+								<h4 class="highlight">M:N (Many-to-Many)</h4>
+								<p>A student can take many classes; a class has many students. (Requires a linking table).</p>
+							</div>
+							<div class="col fragment">
+								<h4 class="highlight">1:1 (One-to-One)</h4>
+								<p>Rare. One store is managed by one manager.</p>
+							</div>
+						</div>
+					</section>
+				</section>
+
+				<!-- Slide 5: Data Redundancy -->
+				<section>
+					<section>
+						<!-- <span class="label">Concept 04</span> -->
+						<h2>Data Redundancy</h2>
+						<p>The repetition of data in multiple places.</p>
+					</section>
+					<section>
+						<h3>The Problem</h3>
+						<p class="warning">Controlled vs. Uncontrolled Redundancy</p>
+						<ul style="font-size: 0.7em;">
+							<li class="fragment"><strong>Storage Waste:</strong> Unnecessary space consumption.</li>
+							<li class="fragment"><strong>Update Anomalies:</strong> Changing a customer's phone number in one table but not another leads to inconsistency.</li>
+						</ul>
+					</section>
+					<section>
+						<h3>The Solution: Normalization</h3>
+						<p>The process of organizing data to minimize redundancy and ensure that all data is stored in the correct logical place.</p>
+						<p class="success fragment">Relational models use Foreign Keys to link data instead of repeating it!</p>
+					</section>
+				</section>
+
+				<!-- Slide 6: Summary -->
+				<section>
+					<h2>Lesson Review</h2>
+					<div style="font-size: 0.7em; text-align: left; background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px;">
+						<p>&bull; <strong>Logical View:</strong> Data as simple tables, regardless of storage.</p>
+						<p>&bull; <strong>Integrity:</strong> Entity (PK) and Referential (FK) rules keep data valid.</p>
+						<p>&bull; <strong>Relationships:</strong> Linking entities (1:1, 1:M, M:N).</p>
+						<p>&bull; <strong>Redundancy:</strong> Managed through keys and normalization to avoid errors.</p>
+					</div>
+				</section>
+
+			</div>
+		</div>
+
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.js"></script>
+		<script>
+			Reveal.initialize({
+				hash: true,
+				controls: true,
+				progress: true,
+				center: true,
+				transition: 'convex'
+			});
+		</script>
+	</body>
+</html>

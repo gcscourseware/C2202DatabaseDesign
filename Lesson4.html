@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<title>Entity Relationship (ER) Model</title>
+
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/dracula.min.css">
+        <style>
+            .container { display: flex; align-items: stretch; justify-content: space-between; gap: 20px; }
+            .col { flex: 1; padding: 20px; border-radius: 12px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); }
+            .highlight { color: #bd93f9; font-weight: bold; }
+            .warning { color: #ff5555; }
+            .success { color: #50fa7b; }
+            .info { color: #8be9fd; }
+            .label { font-size: 0.5em; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; display: block; opacity: 0.8; }
+            .model-box { border-left: 4px solid #bd93f9; padding-left: 15px; margin: 15px 0; text-align: left; }
+            table { font-size: 0.6em !important; width: 100%; }
+            th { color: #bd93f9; }
+            .diagram-mock { border: 2px dashed #6272a4; padding: 15px; border-radius: 8px; font-family: monospace; font-size: 0.8em; }
+        </style>
+	</head>
+	<body>
+		<div class="reveal">
+			<div class="slides">
+
+				<!-- Slide 1: Title -->
+				<section>
+					<h1 style="font-size: 2em;">Entity Relationship Model</h1>
+					<p class="highlight">The Blueprint of Database Design</p>
+					<div style="margin-top: 50px; font-size: 0.8em; opacity: 0.7;">
+						<p>Entities, Attributes, and Complex Relationships</p>
+						<p><small>Use arrow keys to navigate</small></p>
+					</div>
+				</section>
+
+				<!-- Slide 2: Entities & Attributes -->
+				<section>
+					<section>
+						<!-- <span class="label">Building Blocks 01</span> -->
+						<h2>Entities & Attributes</h2>
+						<p>The "Nouns" and "Adjectives" of your database.</p>
+					</section>
+					<section>
+						<h3>Entities</h3>
+						<div class="model-box">
+							<p><span class="highlight">Definition:</span> An object or concept that can be uniquely identified (e.g., CUSTOMER, PRODUCT, INVOICE).</p>
+						</div>
+						<p class="fragment" style="font-size: 0.8em;">In a diagram, entities are represented by <span class="info">Rectangles</span>.</p>
+					</section>
+					<section>
+						<h3>Attributes</h3>
+						<p>The properties that describe an entity.</p>
+						<div class="container" style="font-size: 0.65em;">
+							<div class="col fragment">
+								<h4 class="highlight">Simple</h4>
+								<p>Cannot be subdivided (e.g., Age).</p>
+							</div>
+							<div class="col fragment">
+								<h4 class="highlight">Composite</h4>
+								<p>Can be split into sub-parts (e.g., Name &rarr; First, Last).</p>
+							</div>
+							<div class="col fragment">
+								<h4 class="highlight">Derived</h4>
+								<p>Calculated from other data (e.g., Total from Price * Qty).</p>
+							</div>
+						</div>
+					</section>
+				</section>
+
+				<!-- Slide 3: Relationships & Degree -->
+				<section>
+					<section>
+						<!-- <span class="label">Building Blocks 02</span> -->
+						<h2>Relationships & Degree</h2>
+						<p>Defining the "Verbs" and the number of participants.</p>
+					</section>
+					<section>
+						<h3>Relationship Degree</h3>
+						<p>Refers to the number of entities associated with a relationship.</p>
+						<ul style="font-size: 0.75em;">
+							<li class="fragment"><span class="highlight">Unary:</span> Association within a single entity (e.g., Employee manages Employee).</li>
+							<li class="fragment"><span class="highlight">Binary:</span> Association between two entities (e.g., Professor teaches Class).</li>
+							<li class="fragment"><span class="highlight">Ternary:</span> Association between three entities (e.g., Doctor, Patient, and Drug).</li>
+						</ul>
+					</section>
+				</section>
+
+				<!-- Slide 4: Cardinality -->
+				<section>
+					<section>
+						<!-- <span class="label">Building Blocks 03</span> -->
+						<h2>Cardinality</h2>
+						<p>The numerical mapping of relationship constraints.</p>
+					</section>
+					<section>
+						<h3>Notation</h3>
+						<div class="container">
+							<div class="col fragment" style="font-size: 0.7em;">
+								<p class="info">Minimum Cardinality</p>
+								<p>The smallest number of instances (0 = Optional, 1 = Mandatory).</p>
+							</div>
+							<div class="col fragment" style="font-size: 0.7em;">
+								<p class="info">Maximum Cardinality</p>
+								<p>The largest number of instances (1 or Many).</p>
+							</div>
+						</div>
+						<div class="diagram-mock fragment" style="margin-top: 20px;">
+							(1,1) ------ Relationship ------ (0,N)
+						</div>
+					</section>
+				</section>
+
+				<!-- Slide 5: Associative (Composite) Entities -->
+				<section>
+					<section>
+						<span class="label">Advanced Concepts</span>
+						<h2>Associative Entities</h2>
+						<p>Also known as <span class="highlight">Composite Entities</span>.</p>
+					</section>
+					<section>
+						<h3>Converting M:N</h3>
+						<p style="font-size: 0.8em;">Many-to-Many relationships cannot be directly implemented in a relational database. We use an Associative Entity to bridge them.</p>
+						<div class="container" style="margin-top: 20px;">
+							<div class="col" style="font-size: 0.6em;">
+								<p>STUDENT</p>
+							</div>
+							<div class="col warning" style="font-size: 0.6em;">
+								<p>ENROLLMENT (Associative)</p>
+							</div>
+							<div class="col" style="font-size: 0.6em;">
+								<p>COURSE</p>
+							</div>
+						</div>
+						<p class="fragment info" style="font-size: 0.7em; margin-top: 15px;">Note: The associative entity often contains its own attributes (e.g., Grade, Date).</p>
+					</section>
+				</section>
+
+				<!-- Slide 6: Developing ER Diagrams -->
+				<section>
+					<section>
+						<span class="label">The Process</span>
+						<h2>Developing ER Diagrams</h2>
+						<p>Turning business rules into a technical map.</p>
+					</section>
+					<section>
+						<h3>The Step-by-Step Workflow</h3>
+						<ol style="font-size: 0.7em;">
+							<li class="fragment"><strong>Identify Entities:</strong> List the primary nouns.</li>
+							<li class="fragment"><strong>Identify Relationships:</strong> Connect entities with verbs.</li>
+							<li class="fragment"><strong>Establish Cardinality:</strong> Determine min/max participation.</li>
+							<li class="fragment"><strong>Identify Attributes:</strong> Define the data points for each.</li>
+							<li class="fragment"><strong>Assign Primary Keys:</strong> Ensure every entity is unique.</li>
+						</ol>
+					</section>
+					<section>
+						<h3>Iterative Design</h3>
+						<p class="warning">ERDs are rarely perfect on the first try.</p>
+						<p style="font-size: 0.7em;">Frequent reviews with stakeholders ensure the model accurately reflects the business environment before a single line of code is written.</p>
+					</section>
+				</section>
+
+				<!-- Slide 7: Summary -->
+				<section>
+					<h2>Lesson Review</h2>
+					<div style="font-size: 0.7em; text-align: left; background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px;">
+						<p>&bull; <strong>Entities/Attributes:</strong> Objects and their properties.</p>
+						<p>&bull; <strong>Degree:</strong> Number of participating entities (Unary, Binary, Ternary).</p>
+						<p>&bull; <strong>Cardinality:</strong> Connectivity constraints (1:1, 1:M, M:N).</p>
+						<p>&bull; <strong>Associative Entities:</strong> Used to resolve M:N relationships.</p>
+						<p>&bull; <strong>ERD Workflow:</strong> A systematic approach to database architecture.</p>
+					</div>
+				</section>
+
+			</div>
+		</div>
+
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.js"></script>
+		<script>
+			Reveal.initialize({
+				hash: true,
+				controls: true,
+				progress: true,
+				center: true,
+				transition: 'slide'
+			});
+		</script>
+	</body>
+</html>

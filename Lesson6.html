@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<title>Normalization of Database Tables</title>
+
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/dracula.min.css">
+        <style>
+            .container { display: flex; align-items: stretch; justify-content: space-between; gap: 20px; }
+            .col { flex: 1; padding: 20px; border-radius: 12px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); }
+            .highlight { color: #bd93f9; font-weight: bold; }
+            .warning { color: #ff5555; }
+            .success { color: #50fa7b; }
+            .info { color: #8be9fd; }
+            .label { font-size: 0.5em; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; display: block; opacity: 0.8; }
+            .model-box { border-left: 4px solid #bd93f9; padding-left: 15px; margin: 15px 0; text-align: left; }
+            table { font-size: 0.45em !important; width: 100%; border-collapse: collapse; margin-top: 10px; }
+            th, td { border: 1px solid #6272a4; padding: 8px; text-align: left; }
+            th { background: #44475a; color: #bd93f9; }
+        </style>
+	</head>
+	<body>
+		<div class="reveal">
+			<div class="slides">
+
+				<!-- Slide 1: Title -->
+				<section>
+					<h1 style="font-size: 1.8em;">Database Normalization</h1>
+					<p class="highlight">Eliminating Redundancy & Ensuring Integrity</p>
+					<div style="margin-top: 50px; font-size: 0.8em; opacity: 0.7;">
+						<p>From 1NF to Denormalization Strategies</p>
+						<p><small>Use arrow keys to navigate</small></p>
+					</div>
+				</section>
+
+				<!-- Slide 2: Need for Normalization -->
+				<section>
+					<section>
+						<!-- <span class="label">Concept 01</span> -->
+						<h2>The Need for Normalization</h2>
+						<p>Why bother restructuring our tables?</p>
+					</section>
+					<section>
+						<h3>Data Anomalies</h3>
+						<div class="container" style="font-size: 0.6em;">
+							<div class="col fragment">
+								<h4 class="warning">Update Anomaly</h4>
+								<p>Changing data in one place but missing others (e.g., changing a customer's address in one order record but not another).</p>
+							</div>
+							<div class="col fragment">
+								<h4 class="warning">Insertion Anomaly</h4>
+								<p>Unable to add data because part of the primary key is missing (e.g., can't add a new course until a student enrolls).</p>
+							</div>
+							<div class="col fragment">
+								<h4 class="warning">Deletion Anomaly</h4>
+								<p>Losing unintended data (e.g., deleting the last student in a class accidentally deletes the class details).</p>
+							</div>
+						</div>
+					</section>
+				</section>
+
+				<!-- Slide 3: Normalization Process (1NF, 2NF, 3NF) -->
+				<section>
+					<section>
+						<!-- <span class="label">Concept 02</span> -->
+						<h2>The Normalization Process</h2>
+						<p>Step-by-step refinement of table structures.</p>
+					</section>
+					<section>
+						<h3>1st Normal Form (1NF)</h3>
+						<div class="model-box">
+							<p><span class="highlight">Rule:</span> No multi-valued attributes (atomic data) and a defined Primary Key.</p>
+						</div>
+						<p style="font-size: 0.7em;">Example: Instead of <code>Colors: "Red, Blue"</code>, create separate rows or a related table.</p>
+					</section>
+					<section>
+						<h3>2nd Normal Form (2NF)</h3>
+						<div class="model-box success">
+							<p><span class="highlight">Rule:</span> Must be in 1NF + No <span class="info">Partial Functional Dependencies</span>.</p>
+						</div>
+						<p style="font-size: 0.7em;">If you have a composite PK (A, B), an attribute C cannot depend only on A. It must depend on the whole PK (A and B).</p>
+					</section>
+					<section>
+						<h3>3rd Normal Form (3NF)</h3>
+						<div class="model-box info">
+							<p><span class="highlight">Rule:</span> Must be in 2NF + No <span class="info">Transitive Dependencies</span>.</p>
+						</div>
+						<p style="font-size: 0.7em;">Non-key attributes cannot depend on other non-key attributes. (e.g., ZipCode determining City name belongs in a separate table).</p>
+					</section>
+				</section>
+
+				<!-- Slide 4: Higher-Level Forms -->
+				<section>
+					<section>
+						<!-- <span class="label">Concept 03</span> -->
+						<h2>Higher-Level Forms</h2>
+						<p>Going beyond the "Golden Standard" of 3NF.</p>
+					</section>
+					<section>
+						<h3>Boyce-Codd Normal Form (BCNF)</h3>
+						<p style="font-size: 0.8em;">A stronger version of 3NF. Used when a table has overlapping candidate keys.</p>
+						<div class="model-box fragment">
+							<p style="font-size: 0.7em;"><span class="highlight">The Mantra:</span> "Every determinant must be a candidate key."</p>
+						</div>
+					</section>
+					<section>
+						<h3>4NF and 5NF</h3>
+						<ul style="font-size: 0.7em;">
+							<li class="fragment"><strong>4NF:</strong> Deals with multi-valued dependencies.</li>
+							<li class="fragment"><strong>5NF:</strong> Deals with join dependencies (very rare in business practice).</li>
+						</ul>
+					</section>
+				</section>
+
+				<!-- Slide 5: Normalization & Design -->
+				<section>
+					<section>
+						<!-- <span class="label">Concept 04</span> -->
+						<h2>Normalization & Database Design</h2>
+						<p>Balancing theory with practical architecture.</p>
+					</section>
+					<section>
+						<h3>When to Normalize?</h3>
+						<p style="font-size: 0.7em;">Normalization is usually performed <span class="highlight">during the logical design phase</span> after the initial ER diagram is created to "clean up" the tables.</p>
+						<div class="container fragment" style="margin-top: 20px;">
+							<div class="col" style="font-size: 0.6em;">
+								<h4 class="success">Pros</h4>
+								<p>Reduced storage, data consistency, easier maintenance.</p>
+							</div>
+							<div class="col" style="font-size: 0.6em;">
+								<h4 class="warning">Cons</h4>
+								<p>Slower queries (too many JOINS), increased complexity.</p>
+							</div>
+						</div>
+					</section>
+				</section>
+
+				<!-- Slide 6: Denormalization -->
+				<section>
+					<section>
+						<!-- <span class="label">Concept 05</span> -->
+						<h2>Denormalization</h2>
+						<p>The "Rule-Breaker" for Performance.</p>
+					</section>
+					<section>
+						<h3>What is Denormalization?</h3>
+						<p style="font-size: 0.8em;">The process of deliberately introducing redundancy into a table to improve <span class="highlight">Read Performance</span>.</p>
+						<div class="model-box fragment warning">
+							<p style="font-size: 0.7em;">Only done at the <strong>Physical Design</strong> phase if speed is critical (e.g., complex reporting or high-traffic dashboards).</p>
+						</div>
+					</section>
+				</section>
+
+				<!-- Slide 7: Summary -->
+				<section>
+					<h2>Lesson Review</h2>
+					<div style="font-size: 0.7em; text-align: left; background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px;">
+						<p>&bull; <strong>Need:</strong> To prevent data anomalies (Update, Delete, Insert).</p>
+						<p>&bull; <strong>1NF:</strong> Atomic values + Primary Key.</p>
+						<p>&bull; <strong>2NF:</strong> 1NF + No Partial Dependencies.</p>
+						<p>&bull; <strong>3NF:</strong> 2NF + No Transitive Dependencies.</p>
+						<p>&bull; <strong>Denormalization:</strong> Trading data purity for system performance.</p>
+					</div>
+				</section>
+
+			</div>
+		</div>
+
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.js"></script>
+		<script>
+			Reveal.initialize({
+				hash: true,
+				controls: true,
+				progress: true,
+				center: true,
+				transition: 'fade'
+			});
+		</script>
+	</body>
+</html>

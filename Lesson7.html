@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<title>Introduction to SQL</title>
+
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/dracula.min.css">
+        <style>
+            .container { display: flex; align-items: stretch; justify-content: space-between; gap: 20px; }
+            .col { flex: 1; padding: 20px; border-radius: 12px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); }
+            .highlight { color: #bd93f9; font-weight: bold; }
+            .warning { color: #ff5555; }
+            .success { color: #50fa7b; }
+            .info { color: #8be9fd; }
+            .label { font-size: 0.5em; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; display: block; opacity: 0.8; }
+            .model-box { border-left: 4px solid #bd93f9; padding-left: 15px; margin: 15px 0; text-align: left; }
+            pre { background: #282a36 !important; padding: 15px !important; border-radius: 8px; border: 1px solid #44475a; }
+            code { color: #f8f8f2 !important; font-size: 0.8em !important; }
+            .sql-keyword { color: #ff79c6; font-weight: bold; }
+        </style>
+	</head>
+	<body>
+		<div class="reveal">
+			<div class="slides">
+
+				<!-- Slide 1: Title -->
+				<section>
+					<h1 style="font-size: 1.8em;">Introduction to SQL</h1>
+					<p class="highlight">Structured Query Language Fundamentals</p>
+					<div style="margin-top: 50px; font-size: 0.8em; opacity: 0.7;">
+						<p>DDL, DML, Views, and Joins</p>
+						<p><small>Use arrow keys to navigate</small></p>
+					</div>
+				</section>
+
+				<!-- Slide 2: Data Definition Commands (DDL) -->
+				<section>
+					<section>
+						<!-- <span class="label">SQL Modules 01</span> -->
+						<h2>Data Definition (DDL)</h2>
+						<p>Commands used to define the <span class="highlight">structure</span> of the database.</p>
+					</section>
+					<section>
+						<h3>Core DDL Commands</h3>
+						<div class="model-box">
+							<p><span class="highlight">CREATE:</span> To build tables, indexes, or databases.</p>
+							<p><span class="info">ALTER:</span> To modify existing structures (add/drop columns).</p>
+							<p><span class="warning">DROP:</span> To delete a structure and all its data.</p>
+						</div>
+						<pre><code><span class="sql-keyword">CREATE TABLE</span> Students (
+    ID <span class="sql-keyword">INT PRIMARY KEY</span>,
+    Name <span class="sql-keyword">VARCHAR</span>(50),
+    Major <span class="sql-keyword">VARCHAR</span>(20)
+);</code></pre>
+					</section>
+				</section>
+
+				<!-- Slide 3: Data Manipulation Commands (DML) -->
+				<section>
+					<section>
+						<!-- <span class="label">SQL Modules 02</span> -->
+						<h2>Data Manipulation (DML)</h2>
+						<p>Commands used to manage and query the <span class="highlight">content</span>.</p>
+					</section>
+					<section>
+						<h3>The Big Four</h3>
+						<ul style="font-size: 0.7em;">
+							<li class="fragment"><span class="success">SELECT:</span> Retrieve data from one or more tables.</li>
+							<li class="fragment"><span class="info">INSERT:</span> Add new rows to a table.</li>
+							<li class="fragment"><span class="highlight">UPDATE:</span> Modify existing data within rows.</li>
+							<li class="fragment"><span class="warning">DELETE:</span> Remove rows from a table.</li>
+						</ul>
+						<pre class="fragment"><code><span class="sql-keyword">UPDATE</span> Students 
+<span class="sql-keyword">SET</span> Major = 'Data Science' 
+<span class="sql-keyword">WHERE</span> ID = 101;</code></pre>
+					</section>
+				</section>
+
+				<!-- Slide 4: Virtual Tables & Views -->
+				<section>
+					<section>
+						<!-- <span class="label">SQL Modules 03</span> -->
+						<h2>Virtual Tables (Views)</h2>
+						<p>Saving complex queries as reusable objects.</p>
+					</section>
+					<section>
+						<h3>What is a View?</h3>
+						<p style="font-size: 0.75em;">A "virtual table" based on the result-set of an SQL statement. It does not store data itself; it displays data stored in base tables.</p>
+						<div class="container" style="font-size: 0.6em; margin-top: 20px;">
+							<div class="col fragment">
+								<h4 class="info">Security</h4>
+								<p>Hide sensitive columns from specific users.</p>
+							</div>
+							<div class="col fragment">
+								<h4 class="info">Simplicity</h4>
+								<p>Turn a 20-line Join query into a simple table reference.</p>
+							</div>
+						</div>
+					</section>
+					<section>
+						<h3>Creating a View</h3>
+						<pre><code><span class="sql-keyword">CREATE VIEW</span> HonorsList <span class="sql-keyword">AS</span>
+<span class="sql-keyword">SELECT</span> Name, GPA 
+<span class="sql-keyword">FROM</span> Students 
+<span class="sql-keyword">WHERE</span> GPA > 3.8;</code></pre>
+						<p style="font-size: 0.6em;">Now you can query it like a real table: <code><span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> HonorsList;</code></p>
+					</section>
+				</section>
+
+				<!-- Slide 5: Joining Database Tables -->
+				<section>
+					<section>
+						<!-- <span class="label">SQL Modules 04</span> -->
+						<h2>Joining Tables</h2>
+						<p>The power of relational databases: combining data.</p>
+					</section>
+					<section>
+						<h3>Types of Joins</h3>
+						<div class="container" style="font-size: 0.6em;">
+							<div class="col fragment">
+								<h4 class="highlight">INNER JOIN</h4>
+								<p>Returns records that have matching values in both tables.</p>
+							</div>
+							<div class="col fragment">
+								<h4 class="highlight">LEFT JOIN</h4>
+								<p>Returns all records from the left, and matches from the right.</p>
+							</div>
+							<div class="col fragment">
+								<h4 class="highlight">FULL JOIN</h4>
+								<p>Returns all records when there is a match in either table.</p>
+							</div>
+						</div>
+					</section>
+					<section>
+						<h3>Join Syntax</h3>
+						<pre><code><span class="sql-keyword">SELECT</span> Students.Name, Courses.Title
+<span class="sql-keyword">FROM</span> Students
+<span class="sql-keyword">INNER JOIN</span> Enrollments <span class="sql-keyword">ON</span> Students.ID = Enrollments.SID
+<span class="sql-keyword">INNER JOIN</span> Courses <span class="sql-keyword">ON</span> Enrollments.CID = Courses.ID;</code></pre>
+					</section>
+				</section>
+
+				<!-- Slide 6: Summary -->
+				<section>
+					<h2>Lesson Review</h2>
+					<div style="font-size: 0.7em; text-align: left; background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px;">
+						<p>&bull; <strong>DDL:</strong> Structure commands (CREATE, ALTER, DROP).</p>
+						<p>&bull; <strong>DML:</strong> Content commands (SELECT, INSERT, UPDATE, DELETE).</p>
+						<p>&bull; <strong>Views:</strong> Virtual tables that simplify complex queries and enhance security.</p>
+						<p>&bull; <strong>Joins:</strong> Linking tables via common keys to synthesize information.</p>
+					</div>
+				</section>
+
+			</div>
+		</div>
+
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.js"></script>
+		<script>
+			Reveal.initialize({
+				hash: true,
+				controls: true,
+				progress: true,
+				center: true,
+				transition: 'convex'
+			});
+		</script>
+	</body>
+</html>

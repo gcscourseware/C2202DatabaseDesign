@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<title>Data Modeling & Models</title>
+
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/dracula.min.css">
+        <style>
+            .container { display: flex; align-items: stretch; justify-content: space-between; gap: 20px; }
+            .col { flex: 1; padding: 20px; border-radius: 12px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); }
+            .highlight { color: #bd93f9; font-weight: bold; }
+            .warning { color: #ff5555; }
+            .success { color: #50fa7b; }
+            .info { color: #8be9fd; }
+            .label { font-size: 0.5em; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; display: block; opacity: 0.8; }
+            .model-box { border-left: 4px solid #bd93f9; padding-left: 15px; margin: 15px 0; text-align: left; }
+            .tag { font-size: 0.4em; background: #6272a4; padding: 2px 8px; border-radius: 4px; vertical-align: middle; }
+        </style>
+	</head>
+	<body>
+		<div class="reveal">
+			<div class="slides">
+
+				<!-- Slide 1: Title -->
+				<section>
+					<h1 style="font-size: 2.2em;">Data Modeling</h1>
+					<p class="highlight">Architecting the Digital World</p>
+					<div style="margin-top: 50px; font-size: 0.8em; opacity: 0.7;">
+						<p>Conceptual, Logical & Physical Models</p>
+						<p><small>Use arrow keys to navigate</small></p>
+					</div>
+				</section>
+
+				<!-- Slide 2: What is Data Modeling? -->
+				<section>
+					<section>
+						<span class="label">Introduction</span>
+						<h2>What is Data Modeling?</h2>
+						<p>The process of creating a visual representation of an entire information system or parts of it.</p>
+						<div class="model-box fragment">
+							<p><span class="highlight">Goal:</span> To define the data, the relationships between data points, and the rules governing the data.</p>
+						</div>
+					</section>
+					<section>
+						<h3>Three Levels of Models</h3>
+						<div class="container" style="font-size: 0.6em;">
+							<div class="col fragment">
+								<h4 class="info">Conceptual</h4>
+								<p>High-level business view. "What" data is stored, not "how".</p>
+							</div>
+							<div class="col fragment">
+								<h4 class="info">Logical</h4>
+								<p>Adds attributes and relationships (e.g., ER diagrams). Technology-independent.</p>
+							</div>
+							<div class="col fragment">
+								<h4 class="info">Physical</h4>
+								<p>Specific to a DBMS. Tables, columns, types, and indexes.</p>
+							</div>
+						</div>
+					</section>
+				</section>
+
+				<!-- Slide 3: Legacy Models (Hierarchical & Network) -->
+				<section>
+					<section>
+						<span class="label">Legacy Era</span>
+						<h2>Hierarchical & Network Models</h2>
+						<p>The early ancestors of modern databases.</p>
+					</section>
+					<section>
+						<h3>Hierarchical Model <span class="tag">1960s</span></h3>
+						<div class="container">
+							<div class="col" style="font-size: 0.7em;">
+								<p class="highlight">Structure: Tree</p>
+								<ul>
+									<li>Parent-Child relationship.</li>
+									<li>One parent, many children.</li>
+									<li>Top-down navigation.</li>
+								</ul>
+							</div>
+							<div class="col" style="font-size: 0.6em; background: rgba(0,0,0,0.2);">
+								<p class="warning">Constraint:</p>
+								<p>A child cannot have more than one parent. Hard to represent complex relationships.</p>
+							</div>
+						</div>
+					</section>
+					<section>
+						<h3>Network Model <span class="tag">1970s</span></h3>
+						<div class="container">
+							<div class="col" style="font-size: 0.7em;">
+								<p class="highlight">Structure: Graph</p>
+								<ul>
+									<li>Allows "Many-to-Many".</li>
+									<li>Records can have multiple parents.</li>
+								</ul>
+							</div>
+							<div class="col" style="font-size: 0.6em; background: rgba(0,0,0,0.2);">
+								<p class="warning">Complexity:</p>
+								<p>Extremely complex to design and maintain. Navigating the "links" required deep technical knowledge.</p>
+							</div>
+						</div>
+					</section>
+				</section>
+
+				<!-- Slide 4: The Relational Model -->
+				<section>
+					<section>
+						<span class="label">The Gold Standard</span>
+						<h2>The Relational Model</h2>
+						<p>Proposed by E.F. Codd in 1970.</p>
+						<div class="model-box success">
+							<p>Data is organized into <span class="highlight">Relations</span> (Tables).</p>
+						</div>
+					</section>
+					<section>
+						<h3>Key Concepts</h3>
+						<ul style="font-size: 0.8em;">
+							<li class="fragment"><strong>Tuple:</strong> A row in a table.</li>
+							<li class="fragment"><strong>Attribute:</strong> A column in a table.</li>
+							<li class="fragment"><strong>Primary Key:</strong> Unique identifier for a tuple.</li>
+							<li class="fragment"><strong>Foreign Key:</strong> Links one table to another.</li>
+						</ul>
+						<p class="fragment info" style="margin-top: 20px;">Separates logical structure from physical storage.</p>
+					</section>
+				</section>
+
+				<!-- Slide 5: Entity Relationship (ER) Model -->
+				<section>
+					<section>
+						<span class="label">Design Tool</span>
+						<h2>Entity Relationship (ER) Model</h2>
+						<p>The bridge between business requirements and database design.</p>
+					</section>
+					<section>
+						<h3>ER Components</h3>
+						<div class="container" style="font-size: 0.7em;">
+							<div class="col">
+								<h4 class="highlight">Entity</h4>
+								<p>A "thing" or object (e.g., Student, Course).</p>
+							</div>
+							<div class="col">
+								<h4 class="highlight">Attribute</h4>
+								<p>Properties of an entity (e.g., Name, ID).</p>
+							</div>
+							<div class="col">
+								<h4 class="highlight">Relationship</h4>
+								<p>Associations between entities (e.g., Student <em>Enrolls</em> in Course).</p>
+							</div>
+						</div>
+					</section>
+				</section>
+
+				<!-- Slide 6: Object-Oriented (OO) Model -->
+				<section>
+					<section>
+						<span class="label">Modern Complexity</span>
+						<h2>Object-Oriented Model</h2>
+						<p>Stores data as <span class="highlight">Objects</span> instead of rows in tables.</p>
+					</section>
+					<section>
+						<h3>Why OO?</h3>
+						<ul style="font-size: 0.8em;">
+							<li class="fragment">Matches modern programming languages (Java, C++, Python).</li>
+							<li class="fragment">Supports <span class="info">Encapsulation</span> (Data + Behavior).</li>
+							<li class="fragment">Supports <span class="info">Inheritance</span>.</li>
+							<li class="fragment">Ideal for complex data (Multimedia, CAD, GIS).</li>
+						</ul>
+					</section>
+				</section>
+
+				<!-- Slide 7: Hybrid & Semi-Structured -->
+				<section>
+					<section>
+						<span class="label">Hybrid & Web</span>
+						<h2>Object/Relational & XML</h2>
+					</section>
+					<section>
+						<h3>Object/Relational (O/R)</h3>
+						<p style="font-size: 0.8em;">A hybrid approach that adds OO features (like custom data types) to standard Relational databases.</p>
+						<p class="fragment info" style="font-size: 0.7em;">Best of both worlds: SQL power + Object flexibility.</p>
+					</section>
+					<section>
+						<h3>XML & Semi-Structured</h3>
+						<div class="container">
+							<div class="col" style="font-size: 0.7em;">
+								<p class="highlight">The XML Model</p>
+								<ul>
+									<li>Hierarchical, tag-based format.</li>
+									<li>Self-describing data.</li>
+									<li>Key for Web Data Exchange.</li>
+								</ul>
+							</div>
+							<div class="col" style="font-size: 0.6em; background: rgba(0,0,0,0.2);">
+								<p>Modern databases now natively support <strong>XML</strong> and <strong>JSON</strong> alongside relational tables.</p>
+							</div>
+						</div>
+					</section>
+				</section>
+
+				<!-- Slide 8: Conclusion -->
+				<section>
+					<h2>Summary</h2>
+					<div style="font-size: 0.7em; text-align: left; background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px;">
+						<p>&bull; <strong>Hierarchical/Network:</strong> Rigid, navigational legacy models.</p>
+						<p>&bull; <strong>Relational:</strong> The standard for most business data.</p>
+						<p>&bull; <strong>ER:</strong> The essential design blueprint.</p>
+						<p>&bull; <strong>OO & O/R:</strong> Solutions for complex, object-heavy data.</p>
+						<p>&bull; <strong>XML:</strong> The language of web data exchange.</p>
+					</div>
+				</section>
+
+			</div>
+		</div>
+
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.js"></script>
+		<script>
+			Reveal.initialize({
+				hash: true,
+				controls: true,
+				progress: true,
+				center: true,
+				transition: 'slide'
+			});
+		</script>
+	</body>
+</html>

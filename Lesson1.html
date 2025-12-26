@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<title>Database Systems & Data Processing</title>
+
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/dracula.min.css">
+        <style>
+            .container { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+            .col { flex: 1; padding: 15px; border-radius: 10px; background: rgba(255,255,255,0.05); }
+            .highlight { color: #bd93f9; font-weight: bold; }
+            .warning { color: #ff5555; }
+            .success { color: #50fa7b; }
+            table { font-size: 0.7em !important; }
+        </style>
+	</head>
+	<body>
+		<div class="reveal">
+			<div class="slides">
+
+				<!-- Slide 1: Intro -->
+				<section>
+					<h1 style="font-size: 2.5em;">Database Systems</h1>
+					<p class="highlight">Data Processing & Evolution</p>
+					<hr>
+					<p><small>Press Space or Arrows to Navigate</small></p>
+				</section>
+
+				<!-- Slide 2: Data vs Information -->
+				<section>
+					<section>
+						<h2>Data vs. Information</h2>
+						<p>Are they the same? No.</p>
+						<div class="container">
+							<div class="col fragment">
+								<h3 class="highlight">Data</h3>
+								<p>Raw facts, observations, or measurements.</p>
+								<ul style="font-size: 0.6em;">
+									<li>"120"</li>
+									<li>"Rainy"</li>
+									<li>"01/01/2024"</li>
+								</ul>
+							</div>
+							<div class="col fragment">
+								<h3 class="success">Information</h3>
+								<p>Processed data with context and meaning.</p>
+								<ul style="font-size: 0.6em;">
+									<li>"Average score is 120"</li>
+									<li>"Weather today is Rainy"</li>
+									<li>"The start date is 01/01/2024"</li>
+								</ul>
+							</div>
+						</div>
+					</section>
+					<section>
+						<h3>The Data Processing Cycle</h3>
+						<p><span class="highlight">Data</span> &rarr; <span class="warning">Processing</span> &rarr; <span class="success">Information</span></p>
+						<p class="fragment" style="font-size: 0.8em; font-style: italic;">"Information is what we use to make decisions."</p>
+					</section>
+				</section>
+
+				<!-- Slide 3: Evolution of File Systems -->
+				<section>
+					<h2>Evolution of File Systems</h2>
+					<div class="container">
+						<div class="col fragment">
+							<h4 class="highlight">Manual Systems</h4>
+							<p><small>Folders, cabinets, and index cards. Searching was physical and slow.</small></p>
+						</div>
+						<div class="col fragment">
+							<h4 class="highlight">Computerized Files</h4>
+							<p><small>Flat files like .txt or .csv. Programs were written to read specific files.</small></p>
+						</div>
+						<div class="col fragment">
+							<h4 class="success">Database Systems</h4>
+							<p><small>Centralized storage managed by specialized software (DBMS).</small></p>
+						</div>
+					</div>
+				</section>
+
+				<!-- Slide 4: Problems with File Systems -->
+				<section>
+					<h2>Problems with File Systems</h2>
+					<p class="warning">Why did we stop using them?</p>
+					<ul>
+						<li class="fragment"><strong>Data Redundancy:</strong> Same data stored in multiple places.</li>
+						<li class="fragment"><strong>Data Inconsistency:</strong> One file updated, another forgotten.</li>
+						<li class="fragment"><strong>Data Isolation:</strong> Hard to access data from different files/formats.</li>
+						<li class="fragment"><strong>Program-Data Dependence:</strong> Changing data structure requires changing the software.</li>
+						<li class="fragment"><strong>Poor Security:</strong> Hard to control who sees what parts of the file.</li>
+					</ul>
+				</section>
+
+				<!-- Slide 5: Database Systems & DBMS -->
+				<section>
+					<section>
+						<h2>Database Systems (DBMS)</h2>
+						<p>The <span class="highlight">DBMS</span> is software that manages the database structure and controls access to the data.</p>
+					</section>
+					<section>
+						<h3>Role of the DBMS</h3>
+						<ul style="font-size: 0.8em;">
+							<li>Acts as an <span class="highlight">Intermediary</span> between user and data.</li>
+							<li>Hides physical complexity.</li>
+							<li>Ensures security and integrity.</li>
+							<li>Facilitates multi-user access.</li>
+						</ul>
+					</section>
+					<section>
+						<h3>Advantages of DBMS</h3>
+						<div class="container" style="font-size: 0.6em;">
+							<div class="col">
+								<p><strong>Improved Data Sharing:</strong> Integrated view of the whole organization.</p>
+							</div>
+							<div class="col">
+								<p><strong>Data Security:</strong> Better management of privacy and security policies.</p>
+							</div>
+							<div class="col">
+								<p><strong>Minimizes Redundancy:</strong> Data is stored in one place logically.</p>
+							</div>
+						</div>
+					</section>
+				</section>
+
+				<!-- Slide 6: Types of Databases -->
+				<section>
+					<h2>Types of Databases</h2>
+					<table style="width: 100%;">
+						<thead>
+							<tr class="highlight">
+								<th>Type</th>
+								<th>Description</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr class="fragment">
+								<td><strong>Relational (RDBMS)</strong></td>
+								<td>Tables, rows, and columns linked by keys (e.g., MySQL, Oracle).</td>
+							</tr>
+							<tr class="fragment">
+								<td><strong>NoSQL</strong></td>
+								<td>Non-relational, high-performance for unstructured data (e.g., MongoDB).</td>
+							</tr>
+							<tr class="fragment">
+								<td><strong>Cloud</strong></td>
+								<td>Database-as-a-Service on platforms like AWS or Azure.</td>
+							</tr>
+							<tr class="fragment">
+								<td><strong>Distributed</strong></td>
+								<td>Portions of database stored in multiple physical locations.</td>
+							</tr>
+						</tbody>
+					</table>
+				</section>
+
+				<!-- Slide 7: Quiz Time -->
+				<section>
+					<h3>Quick Check!</h3>
+					<p>Which problem refers to having the same data stored in two different departments' files?</p>
+					<div class="fragment" style="background: #44475a; padding: 20px; border-radius: 10px;">
+						<p class="success">Answer: Data Redundancy</p>
+					</div>
+				</section>
+
+				<section>
+					<h2>Lesson Complete!</h2>
+					<p>You now understand the transition from <span class="warning">File Systems</span> to <span class="success">DBMS</span>.</p>
+				</section>
+
+			</div>
+		</div>
+
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.js"></script>
+		<script>
+			Reveal.initialize({
+				hash: true,
+				controls: true,
+				progress: true,
+				center: true,
+				transition: 'convex' // Options: none/fade/slide/convex/concave/zoom
+			});
+		</script>
+	</body>
+</html>
